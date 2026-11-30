@@ -220,13 +220,13 @@ jobs:
         run: |
           docker run --rm -v ${{ github.workspace }}/app-boilerplate:/app \
             ${{ env.LITE_IMAGE }} \
-            bash -c "make -j"
+            bash -c "cmake --preset nanos2 && cmake --build --preset nanos2 -j"
 
       - name: Run unit tests
         run: |
           docker run --rm -v ${{ github.workspace }}/app-boilerplate:/app \
             ${{ env.LITE_IMAGE }} \
-            bash -c "cd unit-tests && cmake -Bbuild -H. && make -C build && CTEST_OUTPUT_ON_FAILURE=1 make -C build test"
+            bash -c "cmake --preset unit-tests && cmake --build --preset unit-tests && ctest --preset unit-tests --output-on-failure"
 
   test_dev_tools:
     name: Test App Dev Tools
@@ -253,13 +253,13 @@ jobs:
         run: |
           docker run --rm -v ${{ github.workspace }}/app-boilerplate:/app \
             ${{ env.DEV_TOOLS_IMAGE }} \
-            bash -c "make -j"
+            bash -c "cmake --preset nanos2 && cmake --build --preset nanos2 -j"
 
       - name: Run unit tests
         run: |
           docker run --rm -v ${{ github.workspace }}/app-boilerplate:/app \
             ${{ env.DEV_TOOLS_IMAGE }} \
-            bash -c "cd unit-tests && cmake -Bbuild -H. && make -C build && CTEST_OUTPUT_ON_FAILURE=1 make -C build test"
+            bash -c "cmake --preset unit-tests && cmake --build --preset unit-tests && ctest --preset unit-tests --output-on-failure"
 
       - name: Run functional tests
         run: |
