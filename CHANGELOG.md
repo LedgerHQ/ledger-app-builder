@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.8.1] - 2026-12-01
+
+### Fixed
+    - Rust: bump cargo-ledger to 1.17.1: in a workspace, `cargo ledger build|clippy|check` read the settings of the app package (the one of the current directory, else the only one with `[package.metadata.ledger]`) instead of the last workspace member, so that apps such as app-zcash use the built-in triple when they set `builtin_target = true`
+
 ## [5.8.0] - 2026-11-27
 
 ### Changed
