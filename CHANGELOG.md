@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [5.9.0] - 2026-12-04
 
 ### Changed
+    - bump c sdk to v27.4.0
     - Rust: bump cargo-ledger to 1.18.0: apps are always built with the built-in Rust triples (thumbv6m-none-eabi for Nano X, thumbv8m.main-none-eabi for the other devices), `builtin_target` is no longer needed; `cargo ledger setup` installs only link_wrap.sh; new `cargo ledger test <device>` runs cargo test with the build flags and Speculos as runner
 
 ### Removed
