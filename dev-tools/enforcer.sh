@@ -133,7 +133,6 @@ parameters=()
 [[ -n "${TARGET}" ]]          && parameters+=(-t "${TARGET}")
 [[ "${IS_RUST}" == true ]] && parameters+=(-r)
 [[ "${VERBOSE}" == true ]] && parameters+=(-v)
-grep -qs ledger_app "${APP_DIR}/${BUILD_DIR}/CMakeLists.txt" && parameters+=(-k)
 
 # Calling the workflow script with same parameters
 "${WORKFLOW_DIR}"/scripts/check_all.sh "${parameters[@]}"
