@@ -5,6 +5,10 @@ ARG NANOX_SDK_VERSION=v27.5.1
 ARG STAX_SDK_VERSION=v27.5.1
 ARG FLEX_SDK_VERSION=v27.5.1
 ARG APEX_P_SDK_VERSION=v27.5.1
+ARG APOLLO_SDK_VERSION=v27.5.1
+
+ARG DOXYGEN_VERSION=1.9.8
+ARG DOXYGEN_SHA256=05e3d228e8384b5f3af9c8fd6246d22804acb731a3a24ce285c8986ed7e14f62
 
 ARG CLANG_MAJOR=21
 ARG CLANG_NIGHTLY=1:21.1.8~++20251221033036+2078da43e25a-1~exp1~20251221153213.50
@@ -12,10 +16,11 @@ ARG CLANG_NIGHTLY=1:21.1.8~++20251221033036+2078da43e25a-1~exp1~20251221153213.5
 RUN DEBIAN_FRONTEND=noninteractive apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends \
         autoconf \
         automake \
+        bison \
         build-essential \
         cmake \
         curl \
-        doxygen \
+        flex \
         gcc-arm-none-eabi \
         git \
         gpg \
@@ -39,7 +44,17 @@ RUN DEBIAN_FRONTEND=noninteractive apt-get update && apt-get upgrade -y && apt-g
         rm -rf "$d/arm" && \
         find "$d/thumb" -mindepth 1 -maxdepth 1 ! -name v6-m -exec rm -rf {} + && \
         find "$d/thumb/v6-m" -mindepth 1 -maxdepth 1 ! -name nofp -exec rm -rf {} + ; \
-    done
+    done && \
+    # Build doxygen without libclang (Debian's one pulls LLVM 19)
+    curl -sSfL -o /tmp/doxygen.tar.gz \
+        "https://github.com/doxygen/doxygen/releases/download/Release_$(echo "$DOXYGEN_VERSION" | tr . _)/doxygen-${DOXYGEN_VERSION}.src.tar.gz" && \
+    echo "${DOXYGEN_SHA256}  /tmp/doxygen.tar.gz" | sha256sum -c - && \
+    tar -xzf /tmp/doxygen.tar.gz -C /tmp && \
+    cmake -S /tmp/doxygen-${DOXYGEN_VERSION} -B /tmp/doxygen-build -G Ninja -DCMAKE_BUILD_TYPE=Release -Duse_libclang=OFF && \
+    cmake --build /tmp/doxygen-build && \
+    install -s /tmp/doxygen-build/bin/doxygen /usr/local/bin/doxygen && \
+    rm -rf /tmp/doxygen.tar.gz /tmp/doxygen-${DOXYGEN_VERSION} /tmp/doxygen-build && \
+    apt-get purge -y --auto-remove bison flex
 
 # Install clang 21 toolchain
 RUN curl https://apt.llvm.org/llvm-snapshot.gpg.key | gpg --dearmor -o /usr/share/keyrings/llvm-archive-keyring.gpg && \
@@ -88,6 +103,7 @@ ENV NANOSP_SDK=/opt/nanosplus-secure-sdk
 ENV STAX_SDK=/opt/stax-secure-sdk
 ENV FLEX_SDK=/opt/flex-secure-sdk
 ENV APEX_P_SDK=/opt/apex-secure-sdk
+ENV APOLLO_SDK=/opt/apollo-secure-sdk
 
 # Default SDK
 ENV BOLOS_SDK=$NANOSP_SDK
@@ -98,12 +114,14 @@ RUN git -C "$LEDGER_SECURE_SDK" worktree add -d "$NANOS_SDK" lns-2.1.0-v24.0 && 
     git -C "$LEDGER_SECURE_SDK" worktree add -d "$STAX_SDK"   $STAX_SDK_VERSION && \
     git -C "$LEDGER_SECURE_SDK" worktree add -d "$FLEX_SDK"   $FLEX_SDK_VERSION && \
     git -C "$LEDGER_SECURE_SDK" worktree add -d "$APEX_P_SDK" $APEX_P_SDK_VERSION && \
+    git -C "$LEDGER_SECURE_SDK" worktree add -d "$APOLLO_SDK" $APOLLO_SDK_VERSION && \
     echo nanos  > $NANOS_SDK/.target && \
     echo nanox  > $NANOX_SDK/.target && \
     echo nanos2 > $NANOSP_SDK/.target && \
     echo stax   > $STAX_SDK/.target && \
     echo flex   > $FLEX_SDK/.target && \
-    echo apex_p > $APEX_P_SDK/.target
+    echo apex_p > $APEX_P_SDK/.target && \
+    echo apollo > $APOLLO_SDK/.target
 
 WORKDIR /app
 

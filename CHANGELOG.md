@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
     - Remove the unused ARM GCC/newlib multilibs, only keeping thumb/v6-m/nofp for Nano S (~770 MB smaller)
+    - Build doxygen 1.9.8 from source without libclang, dropping the LLVM/clang 19 libraries pulled by the Debian package (~230 MB smaller)
 
 ### Removed
     - Coverity image
