@@ -98,30 +98,18 @@ RUN --mount=type=secret,id=github_token \
 # Latest Nano S SDK (OS nanos_2.1.0 => based on API_LEVEL LNS)
 ENV NANOS_SDK=/opt/nanos-secure-sdk
 
-ENV NANOX_SDK=/opt/nanox-secure-sdk
-ENV NANOSP_SDK=/opt/nanosplus-secure-sdk
-ENV STAX_SDK=/opt/stax-secure-sdk
-ENV FLEX_SDK=/opt/flex-secure-sdk
-ENV APEX_P_SDK=/opt/apex-secure-sdk
-ENV APOLLO_SDK=/opt/apollo-secure-sdk
+ENV NANOX_SDK=$LEDGER_SECURE_SDK
+ENV NANOSP_SDK=$LEDGER_SECURE_SDK
+ENV STAX_SDK=$LEDGER_SECURE_SDK
+ENV FLEX_SDK=$LEDGER_SECURE_SDK
+ENV APEX_P_SDK=$LEDGER_SECURE_SDK
+ENV APOLLO_SDK=$LEDGER_SECURE_SDK
 
 # Default SDK
 ENV BOLOS_SDK=$NANOSP_SDK
 
 RUN git -C "$LEDGER_SECURE_SDK" worktree add -d "$NANOS_SDK" lns-2.1.0-v24.0 && \
-    git -C "$LEDGER_SECURE_SDK" worktree add -d "$NANOX_SDK"  $NANOX_SDK_VERSION && \
-    git -C "$LEDGER_SECURE_SDK" worktree add -d "$NANOSP_SDK" $NANOSP_SDK_VERSION && \
-    git -C "$LEDGER_SECURE_SDK" worktree add -d "$STAX_SDK"   $STAX_SDK_VERSION && \
-    git -C "$LEDGER_SECURE_SDK" worktree add -d "$FLEX_SDK"   $FLEX_SDK_VERSION && \
-    git -C "$LEDGER_SECURE_SDK" worktree add -d "$APEX_P_SDK" $APEX_P_SDK_VERSION && \
-    git -C "$LEDGER_SECURE_SDK" worktree add -d "$APOLLO_SDK" $APOLLO_SDK_VERSION && \
-    echo nanos  > $NANOS_SDK/.target && \
-    echo nanox  > $NANOX_SDK/.target && \
-    echo nanos2 > $NANOSP_SDK/.target && \
-    echo stax   > $STAX_SDK/.target && \
-    echo flex   > $FLEX_SDK/.target && \
-    echo apex_p > $APEX_P_SDK/.target && \
-    echo apollo > $APOLLO_SDK/.target
+    echo nanos > "$NANOS_SDK/.target"
 
 WORKDIR /app
 
