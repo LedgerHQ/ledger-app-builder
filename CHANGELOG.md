@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.9.4] - 2026-12-11
+
+### Changed
+    - Remove the unused ARM GCC/newlib multilibs, only keeping thumb/v6-m/nofp for Nano S (~770 MB smaller)
+
 ## [5.9.3] - 2026-12-09
 
 ### Changed

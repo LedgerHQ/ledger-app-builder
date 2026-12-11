@@ -33,7 +33,13 @@ RUN DEBIAN_FRONTEND=noninteractive apt-get update && apt-get upgrade -y && apt-g
         python-is-python3 \
         python3 \
         python3-pip \
-        ruby
+        ruby && \
+    # Keep only the Nano S multilib
+    for d in /usr/lib/arm-none-eabi/lib /usr/lib/gcc/arm-none-eabi/*; do \
+        rm -rf "$d/arm" && \
+        find "$d/thumb" -mindepth 1 -maxdepth 1 ! -name v6-m -exec rm -rf {} + && \
+        find "$d/thumb/v6-m" -mindepth 1 -maxdepth 1 ! -name nofp -exec rm -rf {} + ; \
+    done
 
 # Install clang 21 toolchain
 RUN curl https://apt.llvm.org/llvm-snapshot.gpg.key | gpg --dearmor -o /usr/share/keyrings/llvm-archive-keyring.gpg && \
