@@ -7,9 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [5.9.4] - 2026-12-11
 
+### Added
+    - Apollo SDK (`APOLLO_SDK`)
+
 ### Changed
     - Remove the unused ARM GCC/newlib multilibs, only keeping thumb/v6-m/nofp for Nano S (~770 MB smaller)
     - Build doxygen 1.9.8 from source without libclang, dropping the LLVM/clang 19 libraries pulled by the Debian package (~230 MB smaller)
+    - All non Nano S SDK variables point to a single SDK checkout, without `.target` file (`TARGET` must be given)
 
 ### Removed
     - Coverity image
