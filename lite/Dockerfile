@@ -1,14 +1,11 @@
 FROM debian:trixie-slim@sha256:b6e2a152f22a40ff69d92cb397223c906017e1391a73c952b588e51af8883bf8
 
-ARG NANOSP_SDK_VERSION=v27.5.2
-ARG NANOX_SDK_VERSION=v27.5.2
-ARG STAX_SDK_VERSION=v27.5.2
-ARG FLEX_SDK_VERSION=v27.5.2
-ARG APEX_P_SDK_VERSION=v27.5.2
-ARG APOLLO_SDK_VERSION=v27.5.2
-
-ARG DOXYGEN_VERSION=1.9.8
-ARG DOXYGEN_SHA256=05e3d228e8384b5f3af9c8fd6246d22804acb731a3a24ce285c8986ed7e14f62
+ARG NANOSP_SDK_VERSION=v27.5.3
+ARG NANOX_SDK_VERSION=v27.5.3
+ARG STAX_SDK_VERSION=v27.5.3
+ARG FLEX_SDK_VERSION=v27.5.3
+ARG APEX_P_SDK_VERSION=v27.5.3
+ARG APOLLO_SDK_VERSION=v27.5.3
 
 ARG CLANG_MAJOR=21
 ARG CLANG_NIGHTLY=1:21.1.8~++20251221033036+2078da43e25a-1~exp1~20251221153213.50
@@ -16,11 +13,10 @@ ARG CLANG_NIGHTLY=1:21.1.8~++20251221033036+2078da43e25a-1~exp1~20251221153213.5
 RUN DEBIAN_FRONTEND=noninteractive apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends \
         autoconf \
         automake \
-        bison \
         build-essential \
         cmake \
         curl \
-        flex \
+        doxygen \
         gcc-arm-none-eabi \
         git \
         gpg \
@@ -44,17 +40,7 @@ RUN DEBIAN_FRONTEND=noninteractive apt-get update && apt-get upgrade -y && apt-g
         rm -rf "$d/arm" && \
         find "$d/thumb" -mindepth 1 -maxdepth 1 ! -name v6-m -exec rm -rf {} + && \
         find "$d/thumb/v6-m" -mindepth 1 -maxdepth 1 ! -name nofp -exec rm -rf {} + ; \
-    done && \
-    # Build doxygen without libclang (Debian's one pulls LLVM 19)
-    curl -sSfL -o /tmp/doxygen.tar.gz \
-        "https://github.com/doxygen/doxygen/releases/download/Release_$(echo "$DOXYGEN_VERSION" | tr . _)/doxygen-${DOXYGEN_VERSION}.src.tar.gz" && \
-    echo "${DOXYGEN_SHA256}  /tmp/doxygen.tar.gz" | sha256sum -c - && \
-    tar -xzf /tmp/doxygen.tar.gz -C /tmp && \
-    cmake -S /tmp/doxygen-${DOXYGEN_VERSION} -B /tmp/doxygen-build -G Ninja -DCMAKE_BUILD_TYPE=Release -Duse_libclang=OFF && \
-    cmake --build /tmp/doxygen-build && \
-    install -s /tmp/doxygen-build/bin/doxygen /usr/local/bin/doxygen && \
-    rm -rf /tmp/doxygen.tar.gz /tmp/doxygen-${DOXYGEN_VERSION} /tmp/doxygen-build && \
-    apt-get purge -y --auto-remove bison flex
+    done
 
 # Install clang 21 toolchain
 RUN curl https://apt.llvm.org/llvm-snapshot.gpg.key | gpg --dearmor -o /usr/share/keyrings/llvm-archive-keyring.gpg && \
